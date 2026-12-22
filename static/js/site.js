@@ -82,7 +82,7 @@
   var say = function (t, bad) { note.textContent = t; note.className = 'demo-note ' + (bad ? 'bad' : 'hit'); note.scrollIntoView({ block: 'center' }); };
   var busy = function (on) { document.body.classList.toggle('mesgul', on); $$('main button').forEach(function (b) { b.disabled = on; }); };
   var save = async function (msg) { busy(true); note.className = 'demo-note'; note.textContent = 'Kaydediliyor…'; try { data = await window.Depo.yaz(data, msg); return true; } catch (e) { say(e.message || 'Kaydedilemedi. İnternetini kontrol edip tekrar dene.', true); return false; } finally { busy(false); } };
-  var LIVE = ' Canlı sitede yaklaşık 1 dakikada görünür.';
+  var LIVE = ' Siteye çıkması için “Yayına gönder” düğmesine bas.';
   var commit = async function (t) { if (await save(t)) { say(t + LIVE); return true; } data = window.Depo.veri(); return false; };
   try { var fl = sessionStorage.getItem('cb-not'); if (fl) { sessionStorage.removeItem('cb-not'); say(fl); } } catch (e) { /* yok */ }
   var go = function (u, t) { try { sessionStorage.setItem('cb-not', t); } catch (e) { /* yok */ } location.href = u; };
