@@ -138,6 +138,49 @@
       if (await save((cur ? 'Ürün güncellendi: ' : 'Ürün eklendi: ') + name)) go('panel-urunler.html', '“' + name + '” kaydedildi.' + LIVE); else data.products = old;
     });
   }
+  if (page === 'panel-toplu') {
+    var tl = $('#tpList'), tk = $('#tpCat'), tf = $('#tpFile'), ts2 = $('#tpSave'), satir = [], AZAMI = 40;
+    var opts = '<option value="">Kategori seç</option>' + data.cats.map(function (c) { return '<option value="' + c.id + '">' + esc(c.name) + '</option>'; }).join('');
+    tk.innerHTML = opts;
+    var say2 = function () { ts2.textContent = satir.length ? satir.length + ' ürünü kaydet' : 'Önce fotoğraf seç'; ts2.disabled = !satir.length; };
+    var ekle = function (img) {
+      var d = document.createElement('div'); d.className = 'card tp-row';
+      d.innerHTML = '<img alt=""><div class="tp-in"><label class="tp-ad">Ürün adı<input class="fi" type="text" data-k="ad" autocomplete="off"></label><label>Satış fiyatı (₺)<input class="fi" type="text" inputmode="decimal" data-k="fiyat" autocomplete="off"></label><label>Toptan fiyat (₺)<input class="fi" type="text" inputmode="decimal" data-k="toptan" placeholder="Boş kalabilir" autocomplete="off"></label><label class="tp-ad">Kategori<select class="fi" data-k="kat">' + opts + '</select></label><button type="button" class="btn btn-danger">Çıkar</button></div>';
+      $('img', d).src = img; $('[data-k=kat]', d).value = tk.value;
+      var r = { img: img, el: d }; satir.push(r); tl.append(d);
+      $('button', d).onclick = function () { satir.splice(satir.indexOf(r), 1); d.remove(); say2(); };
+      d.addEventListener('input', function (e) { e.target.classList.remove('hata'); });
+    };
+    // 1.700 ve 1700 ve 1700,50 aynı şekilde okunur
+    var para = function (v) { v = v.replace(/[₺\s]|tl/gi, ''); if (!v) return null; if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(v)) v = v.replace(/\./g, ''); v = v.replace(',', '.'); return /^\d+(\.\d{1,2})?$/.test(v) ? +v : NaN; };
+    tk.addEventListener('change', function () { satir.forEach(function (r) { $('[data-k=kat]', r.el).value = tk.value; }); });
+    tf.addEventListener('change', async function () {
+      var l = [].slice.call(tf.files), kotu = 0, sigan = Math.max(0, AZAMI - satir.length); ts2.disabled = true; ts2.textContent = 'Fotoğraflar hazırlanıyor…';
+      for (const file of l.slice(0, sigan)) {
+        try { var b = await createImageBitmap(file), k = Math.min(1, 720 / Math.max(b.width, b.height)), cv = document.createElement('canvas'); cv.width = Math.round(b.width * k); cv.height = Math.round(b.height * k); var x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(b, 0, 0, cv.width, cv.height); b.close(); ekle(cv.toDataURL('image/jpeg', 0.8)); }
+        catch (e) { kotu++; }
+      }
+      tf.value = ''; say2();
+      if (kotu) say(kotu + ' fotoğraf açılamadı. JPG, PNG veya WEBP seç.', true); else if (l.length > sigan) say('Bir seferde en fazla ' + AZAMI + ' ürün eklenir. Kalanları kaydettikten sonra ekle.', true);
+    });
+    ts2.addEventListener('click', async function () {
+      var ilk = null, neden = '', yeni = [];
+      var hata = function (i, t) { i.classList.add('hata'); if (!ilk) { ilk = i; neden = t; } };
+      satir.forEach(function (r) {
+        var al = function (k) { return $('[data-k=' + k + ']', r.el); }, ad = al('ad').value.trim(), f = para(al('fiyat').value), t = para(al('toptan').value);
+        if (!ad) hata(al('ad'), 'Ürün adını yaz.');
+        if (f !== f) hata(al('fiyat'), 'Fiyatı rakamla yaz. Örnek: 1700');
+        if (t !== t) hata(al('toptan'), 'Fiyatı rakamla yaz. Örnek: 1700');
+        if (f != null && t != null && t >= f) hata(al('toptan'), 'Toptan fiyat, satış fiyatından düşük olmalı.');
+        yeni.push({ name: ad, category_id: +al('kat').value || null, price: f, compare_price: null, wholesale_price: t, wholesale_min: t == null ? null : 1, min_order: 1, unit: 'adet', stock: 0, sku: '', short_desc: '', description: '', images: [r.img], is_active: 1, is_featured: 0 });
+      });
+      if (ilk) { say(neden, true); ilk.focus(); return; }
+      var eski = data.products, sayac = data.next;
+      yeni.slice().reverse().forEach(function (p) { p.id = data.next++; }); data.products = eski.concat(yeni);
+      if (await save(yeni.length + ' ürün topluca eklendi')) go('panel-urunler.html', yeni.length + ' ürün eklendi.' + LIVE); else { data.products = eski; data.next = sayac; }
+    });
+    say2();
+  }
   if (page === 'panel-kategoriler') {
     var ct = function () {
       $('.atable tbody').innerHTML = data.cats.map(function (c) { var v = vis(c.name); return '<tr><td><form class="cat-edit" data-id="' + c.id + '"><span class="cat-mini" style="--b:' + v.b + ';--f:' + v.f + '">' + svg(v.i, 18) + '</span><input type="text" name="name" aria-label="Kategori adı" value="' + esc(c.name) + '"><label class="mini-switch"><input type="checkbox" name="on"' + (c.is_active ? ' checked' : '') + '> aktif</label><button class="btn btn-sm">Kaydet</button></form></td><td data-l="Ürün">' + data.products.filter(function (p) { return p.category_id === c.id; }).length + '</td><td data-l="Durum">' + chip(c.is_active, 'Aktif', 'Gizli') + '</td><td><button type="button" class="btn btn-sm btn-danger" data-del="' + c.id + '">Sil</button></td></tr>'; }).join('');
