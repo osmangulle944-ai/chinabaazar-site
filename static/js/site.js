@@ -47,7 +47,7 @@
     if (changed) {
       document.documentElement.style.setProperty('--primary', st.primary_color); document.documentElement.style.setProperty('--primary-dark', st.primary_dark);
       $$('.brand-name').forEach(function (e) { e.textContent = st.brand_name; }); $$('.brand-sub').forEach(function (e) { e.textContent = st.brand_sub; });
-      $$('a[href*="wa.me/"]').forEach(function (a) { a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + st.whatsapp); }); var od = $('#orderDialog'); if (od) od.dataset.wa = st.whatsapp;
+      $$('a[href*="wa.me/"]').forEach(function (a) { a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + st.whatsapp); }); var od = $('#orderDialog'); if (od) od.dataset.wa = st.whatsapp; $$('.wa-float,.foot-col a[href*="wa.me/"]').forEach(function (a) { a.href = 'https://wa.me/' + st.whatsapp + '?text=' + encodeURIComponent('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.'); });
       if (st.email) { var ma = document.createElement('a'); ma.href = 'mailto:' + st.email; ma.textContent = st.email; $$('.foot-col')[1].append(ma); }
       {
         var ts = st.announcement.split('·').map(function (t) { return t.trim(); }).filter(Boolean);
@@ -81,7 +81,8 @@
         var ws = $('.pd-ws'); if (ws) ws.remove(); if (p.wholesale_price != null) $('.pd-price').insertAdjacentHTML('afterend', '<div class="pd-ws"><span>Toptan fiyat</span><b>' + price(p.wholesale_price) + '</b><small>' + (p.wholesale_min || 1) + ' ' + esc(p.unit) + ' ve üzeri alımlarda, ' + esc(p.unit) + ' başına</small></div>'); else $('.pd-price').insertAdjacentHTML('afterend', '<div class="pd-ws"><span>Toptan fiyat için bize ulaşın</span></div>');
         var f = $$('.pd-fact b'); f[0].textContent = p.min_order + ' ' + p.unit; f[1].textContent = p.stock > 0 ? p.stock + ' ' + p.unit : 'Sipariş üzerine';
         $('.pd-short').textContent = p.short_desc; $('.pd-desc p').textContent = p.description; $('.pd-desc').hidden = !p.description;
-        $('.pd-actions .btn-wa').href = 'https://wa.me/' + st.whatsapp + '?text=' + encodeURIComponent('Merhaba, ' + p.name + ' (Kod: ' + (p.sku || '-') + ') ürünü için toptan fiyat teklifi almak istiyorum.');
+        var wm = 'https://wa.me/' + st.whatsapp + '?text=' + encodeURIComponent('Merhaba, sitenizde gördüğüm bu ürünü almak istiyorum:\n\n*' + p.name + '*\n' + (p.sku ? 'Ürün kodu: ' + p.sku + '\n' : '') + (p.price != null ? 'Fiyat: ' + price(p.price) + ' / ' + p.unit + '\n' : '') + 'https://chinabaazar.com/urun.html#u' + p.id + '\n\nToptan fiyat ve teslimat bilgisi alabilir miyim?');
+        [$('.pd-actions .btn-wa'), $('.wa-float')].forEach(function (w) { if (w) w.href = wm; });
         var rel = live().filter(function (x) { return x.id !== p.id && x.category_id === p.category_id; }).slice(0, 4), rg = $('.section .prod-grid'); rg.innerHTML = rel.map(card).join(''); rg.parentNode.hidden = !rel.length;
       };
       showP(); $('.product-detail').hidden = false; addEventListener('hashchange', function () { showP(); scrollTo(0, 0); });
