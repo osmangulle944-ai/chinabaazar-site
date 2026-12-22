@@ -48,19 +48,8 @@ WantedBy=multi-user.target
 S
 systemctl daemon-reload; systemctl enable -q china-bazaar; systemctl restart china-bazaar
 echo "4/5 Güvenli bağlantı ayarlanıyor..."
-cat > /etc/caddy/Caddyfile <<S
-www.$ALAN {
-	redir https://$ALAN{uri} permanent
-}
-$ALAN {
-	encode gzip
-	request_body {
-		max_size 62MB
-	}
-	reverse_proxy 127.0.0.1:3100 {
-		header_up X-Forwarded-For {remote_host}
-	}
-}
+# OG Express'in kendisi kurulduysa (og-kur.sh) onun ayarı korunur
+[ -f /etc/caddy/og.caddy ] || cat > /etc/caddy/og.caddy <<S
 www.$OGALAN {
 	redir https://$OGALAN{uri} permanent
 }
@@ -80,6 +69,21 @@ $OGALAN {
 		file_server
 	}
 }
+S
+cat > /etc/caddy/Caddyfile <<S
+www.$ALAN {
+	redir https://$ALAN{uri} permanent
+}
+$ALAN {
+	encode gzip
+	request_body {
+		max_size 62MB
+	}
+	reverse_proxy 127.0.0.1:3100 {
+		header_up X-Forwarded-For {remote_host}
+	}
+}
+import /etc/caddy/og.caddy
 S
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1; systemctl enable -q caddy; systemctl restart caddy
 ufw allow 22/tcp >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null; ufw --force enable >/dev/null; systemctl enable -q --now fail2ban
