@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head><meta charset="utf-8"/><meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+
+
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Yeni Ürün · China Bazaar Panel</title>
+<link href="static/css/style.css" rel="stylesheet"/>
+<link href="static/css/admin.css" rel="stylesheet"/>
+<style>:root{--primary:#ff7a1a;--primary-dark:#e6480a}</style>
+<meta content="noindex, nofollow" name="robots"/></head>
+<body class="admin-body" data-page="panel-urun-yeni">
+<div class="admin-shell">
+<aside class="admin-side">
+<a class="admin-brand" href="panel-pano.html">
+<span class="brand-badge"><svg aria-hidden="true" class="ico" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"></path></svg></span>
+<span><b>China Bazaar</b><small>NUSAYBİN</small></span>
+</a>
+<nav class="admin-nav">
+<a class="" href="panel-pano.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><rect height="7" rx="1.5" width="7" x="3" y="3"></rect><rect height="7" rx="1.5" width="7" x="14" y="3"></rect><rect height="7" rx="1.5" width="7" x="3" y="14"></rect><rect height="7" rx="1.5" width="7" x="14" y="14"></rect></svg> Pano</a>
+<a class="on" href="panel-urunler.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M4 9l1.5-5h13L20 9"></path><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"></path><path d="M5 11v9h14v-9"></path><path d="M10 20v-5h4v5"></path></svg> Ürünler</a>
+<a class="" href="panel-kategoriler.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M4 6h16M4 12h16M4 18h16"></path></svg> Kategoriler</a>
+<a class="" href="panel-gorunum.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg> Görünüm &amp; İletişim</a>
+<a href="./"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M9 5l7 7-7 7"></path></svg> Siteyi Görüntüle</a>
+</nav>
+<form class="admin-sos" id="sosForm" method="post">
+<button type="submit"><svg aria-hidden="true" class="ico" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M12 3v9"></path><path d="M6.3 6.8a8 8 0 1 0 11.4 0"></path></svg> Acil durum</button>
+</form>
+<form class="admin-logout" method="post">
+<button type="submit"><svg aria-hidden="true" class="ico" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M6 6l12 12M18 6L6 18"></path></svg> Çıkış Yap</button>
+</form>
+</aside>
+<main class="admin-main"><p class="demo-note" id="demoNote">Eklediklerin canlı sitede yaklaşık 1 dakikada görünür.</p>
+<div class="admin-head">
+<h1>Yeni Ürün Ekle</h1>
+<a class="btn" href="panel-urunler.html"><svg aria-hidden="true" class="ico" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M15 5l-7 7 7 7"></path></svg> Listeye Dön</a>
+</div>
+<form class="pform" enctype="multipart/form-data" method="post">
+<div class="pform-grid">
+<!-- Left: main -->
+<div class="pform-col">
+<div class="card">
+<h3 class="card-title">Temel Bilgiler</h3>
+<label class="fl">Ürün Adı *</label>
+<input class="fi" name="name" placeholder="Örn. Paslanmaz Çelik Vida Seti 500 Parça" required="" type="text" value=""/>
+<label class="fl">Kısa Açıklama</label>
+<input class="fi" name="short_desc" placeholder="Listelerde görünen tek satır açıklama" type="text" value=""/>
+<label class="fl">Detaylı Açıklama</label>
+<textarea class="fi" name="description" placeholder="Ürün özellikleri, toptan koşulları, teslimat bilgisi…" rows="6"></textarea>
+</div>
+<div class="card">
+<h3 class="card-title">Görseller</h3>
+<label class="fl">Görsel Yükle (en fazla 6)</label>
+<input accept="image/*" class="fi" multiple="" name="images" type="file"/>
+<p class="hint">JPG / PNG / WEBP · Boş bırakılırsa kategori ikonu gösterilir.</p>
+</div>
+</div>
+<!-- Right: meta -->
+<div class="pform-col">
+<div class="card">
+<h3 class="card-title">Yayın</h3>
+<label class="switch"><input checked="" name="is_active" type="checkbox"/> <span>Sitede yayında</span></label>
+<label class="switch"><input name="is_featured" type="checkbox"/> <span>Ana sayfada öne çıkar</span></label>
+</div>
+<div class="card">
+<h3 class="card-title">Kategori</h3>
+<select class="fi" name="category_id">
+<option value="">— Kategori seçin —</option>
+<option value="1">Hırdavat &amp; Nalburiye</option>
+<option value="2">Elektronik &amp; Aksesuar</option>
+<option value="3">Ev &amp; Yaşam</option>
+<option value="4">Mutfak Gereçleri</option>
+<option value="5">Oyuncak</option>
+<option value="6">Kozmetik &amp; Kişisel Bakım</option>
+<option value="7">Kırtasiye &amp; Ofis</option>
+<option value="8">Giyim &amp; Tekstil</option>
+<option value="9">Ayakkabı &amp; Çanta</option>
+<option value="10">Bahçe &amp; Yapı Market</option>
+<option value="11">Oto Aksesuar</option>
+<option value="12">Parti &amp; Hediyelik</option>
+</select>
+</div>
+<div class="card">
+<h3 class="card-title">Satış fiyatı</h3>
+<label class="fl" for="price">Satış fiyatı (₺)</label>
+<input class="fi" id="price" min="0" name="price" placeholder="0.00" step="0.01" type="number" value=""/>
+<label class="fl" for="compare_price">İndirimden önceki fiyat (₺)</label>
+<input class="fi" id="compare_price" min="0" name="compare_price" placeholder="Boş bırakılabilir" step="0.01" type="number" value=""/>
+</div>
+<div class="card card-toptan">
+<h3 class="card-title">Toptan fiyat</h3>
+<div class="frow">
+<div><label class="fl" for="wholesale_price">Toptan fiyat (₺)</label><input class="fi" id="wholesale_price" min="0" name="wholesale_price" placeholder="0.00" step="0.01" type="number" value=""/></div>
+<div><label class="fl" for="wholesale_min">Kaç adetten başlar?</label><input class="fi" id="wholesale_min" min="1" name="wholesale_min" placeholder="Örn. 12" type="number" value=""/></div>
+</div>
+<p class="hint">Boş bırakırsan üründe toptan fiyat görünmez.</p>
+</div>
+<div class="card">
+<h3 class="card-title">Stok ve birim</h3>
+<div class="frow">
+<div><label class="fl">En az sipariş</label><input class="fi" min="1" name="min_order" type="number" value="1"/></div>
+<div><label class="fl">Birim</label><input class="fi" name="unit" placeholder="adet / kutu / set" type="text" value="adet"/></div>
+</div>
+<div class="frow">
+<div><label class="fl">Stok</label><input class="fi" name="stock" type="number" value="0"/></div>
+<div><label class="fl">Stok Kodu</label><input class="fi" name="sku" placeholder="CB-1001" type="text" value=""/></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pform-footer">
+<a class="btn" href="panel-urunler.html">Vazgeç</a>
+<button class="btn btn-primary btn-lg" type="submit"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg> Ürünü Kaydet</button>
+</div>
+</form>
+</main>
+</div>
+<dialog aria-labelledby="sosTitle" class="sos-dialog" id="sosDialog">
+<span class="sos-ic"><svg aria-hidden="true" class="ico" fill="none" height="34" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="34"><path d="M12 3v9"></path><path d="M6.3 6.8a8 8 0 1 0 11.4 0"></path></svg></span>
+<h2 id="sosTitle">Sistem kapatılsın mı?</h2>
+<p>Site ve panel hemen kapanır, herkes yalnızca dönen dünyayı görür. Ürünlerin silinmez.</p>
+<button class="sos-yes" id="sosYes" type="button">Evet, sistemi kapat</button>
+<button class="login-again" id="sosNo" type="button">Vazgeç</button>
+</dialog>
+
+
+<script defer="" src="static/js/depo.js"></script>
+<script defer="" src="static/js/sabit.js"></script>
+<script defer="" src="static/js/site.js"></script>
+</body>
+</html>

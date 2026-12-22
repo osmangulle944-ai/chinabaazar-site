@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel kurulumu</title>
+<link rel="stylesheet" href="static/css/style.css">
+<link rel="stylesheet" href="static/css/admin.css">
+</head>
+<body class="login-body">
+<main class="login-card">
+  <h1>Panel kurulumu</h1>
+  <p>Bir kez yapılır. Yazdıkların tarayıcında şifrelenir, açık hâliyle hiçbir yere gitmez.</p>
+  <form id="kur" autocomplete="off">
+    <label for="erisim">1. GitHub erişim anahtarı</label>
+    <input id="erisim" name="erisim" type="password" autocomplete="off" required>
+    <p><a class="kur-a" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=China+Bazaar+panel&amp;description=chinabaazar.com+paneli&amp;expires_in=365&amp;contents=write">Anahtarı GitHub’da oluştur</a></p>
+    <label for="anahtar">2. Kök anahtar (masaüstündeki dosyada)</label>
+    <input id="anahtar" name="anahtar" type="password" autocomplete="off" required>
+    <label for="n1">3. Yetkili numara</label>
+    <input id="n1" name="n1" type="tel" autocomplete="off" required>
+    <label for="n2">İkinci numara (istersen)</label>
+    <input id="n2" name="n2" type="tel" autocomplete="off">
+    <button class="tus yesil">Kur</button>
+  </form>
+  <p id="sonuc" class="demo-note" role="status" hidden></p>
+</main>
+<script src="static/js/kasa.js" defer></script>
+<script src="static/js/kurulum.js" defer></script>
+</body>
+</html>

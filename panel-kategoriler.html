@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head><meta charset="utf-8"/><meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+
+
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Kategoriler · China Bazaar Panel</title>
+<link href="static/css/style.css" rel="stylesheet"/>
+<link href="static/css/admin.css" rel="stylesheet"/>
+<style>:root{--primary:#ff7a1a;--primary-dark:#e6480a}</style>
+<meta content="noindex, nofollow" name="robots"/></head>
+<body class="admin-body" data-page="panel-kategoriler">
+<div class="admin-shell">
+<aside class="admin-side">
+<a class="admin-brand" href="panel-pano.html">
+<span class="brand-badge"><svg aria-hidden="true" class="ico" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"></path></svg></span>
+<span><b>China Bazaar</b><small>NUSAYBİN</small></span>
+</a>
+<nav class="admin-nav">
+<a class="" href="panel-pano.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><rect height="7" rx="1.5" width="7" x="3" y="3"></rect><rect height="7" rx="1.5" width="7" x="14" y="3"></rect><rect height="7" rx="1.5" width="7" x="3" y="14"></rect><rect height="7" rx="1.5" width="7" x="14" y="14"></rect></svg> Pano</a>
+<a class="" href="panel-urunler.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M4 9l1.5-5h13L20 9"></path><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"></path><path d="M5 11v9h14v-9"></path><path d="M10 20v-5h4v5"></path></svg> Ürünler</a>
+<a class="on" href="panel-kategoriler.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M4 6h16M4 12h16M4 18h16"></path></svg> Kategoriler</a>
+<a class="" href="panel-gorunum.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg> Görünüm &amp; İletişim</a>
+<a href="./"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M9 5l7 7-7 7"></path></svg> Siteyi Görüntüle</a>
+</nav>
+<form class="admin-sos" id="sosForm" method="post">
+<button type="submit"><svg aria-hidden="true" class="ico" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M12 3v9"></path><path d="M6.3 6.8a8 8 0 1 0 11.4 0"></path></svg> Acil durum</button>
+</form>
+<form class="admin-logout" method="post">
+<button type="submit"><svg aria-hidden="true" class="ico" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M6 6l12 12M18 6L6 18"></path></svg> Çıkış Yap</button>
+</form>
+</aside>
+<main class="admin-main"><p class="demo-note" id="demoNote">Eklediklerin canlı sitede yaklaşık 1 dakikada görünür.</p>
+<div class="admin-head"><h1>Kategoriler</h1></div>
+<div class="pform-grid">
+<div class="pform-col">
+<div class="panel">
+<table class="atable">
+<thead><tr><th>Kategori</th><th>Ürün</th><th>Durum</th><th></th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+<div class="pform-col">
+<div class="card">
+<h3 class="card-title">Yeni Kategori Ekle</h3>
+<form method="post">
+<label class="fl">Kategori Adı</label>
+<input class="fi" name="name" placeholder="Örn. Temizlik Ürünleri" required="" type="text"/>
+<button class="btn btn-primary btn-block" style="margin-top:12px"><svg aria-hidden="true" class="ico" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 6h16M4 12h16M4 18h16"></path></svg> Ekle</button>
+</form>
+<p class="hint" style="margin-top:14px">İkon ve renk, kategori adına göre otomatik seçilir.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<dialog aria-labelledby="sosTitle" class="sos-dialog" id="sosDialog">
+<span class="sos-ic"><svg aria-hidden="true" class="ico" fill="none" height="34" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="34"><path d="M12 3v9"></path><path d="M6.3 6.8a8 8 0 1 0 11.4 0"></path></svg></span>
+<h2 id="sosTitle">Sistem kapatılsın mı?</h2>
+<p>Site ve panel hemen kapanır, herkes yalnızca dönen dünyayı görür. Ürünlerin silinmez.</p>
+<button class="sos-yes" id="sosYes" type="button">Evet, sistemi kapat</button>
+<button class="login-again" id="sosNo" type="button">Vazgeç</button>
+</dialog>
+
+
+<script defer="" src="static/js/depo.js"></script>
+<script defer="" src="static/js/sabit.js"></script>
+<script defer="" src="static/js/site.js"></script>
+</body>
+</html>

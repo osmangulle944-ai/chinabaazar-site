@@ -235,4 +235,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 @media(prefers-reduced-motion:reduce){.ticker-track,.wa-float{animation:none}.ticker{overflow-x:auto}}
 
-.yakinda{text-align:center;padding-block:24px}.yakinda h2{font-size:28px}.yakinda p{color:var(--muted);margin:8px 0 20px}
+/* Telefon uyumu */
+html{-webkit-text-size-adjust:100%}
+.search input,.sortbar select{font-size:16px;color:var(--ink)}
+.sortbar select{min-height:44px}
+.crumb{flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:720px){
+  .site-header{position:static}
+  .search input{min-height:46px}
+  .ticker{font-size:14.5px}.ticker li{padding:7px 5px}.ticker li span{height:40px;padding:0 15px 0 9px}.ticker svg{width:24px;height:24px}
+  .catnav-in{height:52px}.catnav-all,.catnav-scroll a{min-height:44px;align-items:center;display:flex}
+  .section{padding:26px 0}
+  .prod-grid{gap:10px}.pcard-body{padding:11px 11px 13px}
+  .pcard-ws{font-size:12.5px;padding:6px 8px}.pcard-ws span{margin-left:0;flex-basis:100%}
+  .pd-title{font-size:24px}.pd-now{font-size:30px}.pd-facts{grid-template-columns:repeat(3,minmax(0,1fr))}.pd-fact{padding:10px}
+  .pd-desc{padding:18px;margin-top:26px}
+  .footer-grid{padding-block:30px}.foot-col a{min-height:44px;display:flex;align-items:center;padding:0}
+  .site-footer{padding-bottom:76px}
+  .wa-float{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:54px;height:54px}
+}
+@media(max-width:380px){.hdr-order{padding:0 10px;font-size:13px}.brand-name{font-size:18px}.brand-sub{letter-spacing:.14em}}
+@media(hover:none){.btn:hover,.pcard:hover,.cat-tile:hover,.wa-float:hover,.cat-row a:hover .cat-ic{transform:none}}
+
+.yakinda{text-align:center;padding-block:20px}.yakinda h2{font-size:28px}.yakinda p{color:var(--muted);margin:8px 0 20px}

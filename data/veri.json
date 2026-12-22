@@ -1,0 +1,92 @@
+{
+ "kilit": false,
+ "next": 1000,
+ "products": [],
+ "cats": [
+  {
+   "id": 1,
+   "name": "Hırdavat & Nalburiye",
+   "slug": "hirdavat",
+   "is_active": 1
+  },
+  {
+   "id": 2,
+   "name": "Elektronik & Aksesuar",
+   "slug": "elektronik",
+   "is_active": 1
+  },
+  {
+   "id": 3,
+   "name": "Ev & Yaşam",
+   "slug": "ev-yasam",
+   "is_active": 1
+  },
+  {
+   "id": 4,
+   "name": "Mutfak Gereçleri",
+   "slug": "mutfak",
+   "is_active": 1
+  },
+  {
+   "id": 5,
+   "name": "Oyuncak",
+   "slug": "oyuncak",
+   "is_active": 1
+  },
+  {
+   "id": 6,
+   "name": "Kozmetik & Kişisel Bakım",
+   "slug": "kozmetik",
+   "is_active": 1
+  },
+  {
+   "id": 7,
+   "name": "Kırtasiye & Ofis",
+   "slug": "kirtasiye",
+   "is_active": 1
+  },
+  {
+   "id": 8,
+   "name": "Giyim & Tekstil",
+   "slug": "giyim",
+   "is_active": 1
+  },
+  {
+   "id": 9,
+   "name": "Ayakkabı & Çanta",
+   "slug": "ayakkabi",
+   "is_active": 1
+  },
+  {
+   "id": 10,
+   "name": "Bahçe & Yapı Market",
+   "slug": "bahce",
+   "is_active": 1
+  },
+  {
+   "id": 11,
+   "name": "Oto Aksesuar",
+   "slug": "oto",
+   "is_active": 1
+  },
+  {
+   "id": 12,
+   "name": "Parti & Hediyelik",
+   "slug": "parti",
+   "is_active": 1
+  }
+ ],
+ "settings": {
+  "brand_name": "China Bazaar",
+  "brand_sub": "NUSAYBİN",
+  "tagline": "Toptan ürünlerde A’dan Z’ye adresiniz",
+  "primary_color": "#ff7a1a",
+  "primary_dark": "#e6480a",
+  "whatsapp": "905520164647",
+  "phone": "",
+  "email": "",
+  "address": "Nusaybin / Mardin",
+  "announcement": "Yılbaşına özel fiyatlar · Toptan fiyat avantajı · Hızlı teslimat",
+  "min_order_note": "Toptan satış yapılır, perakende gönderim yoktur."
+ }
+}

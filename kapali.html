@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head><meta charset="utf-8"/><meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+
+
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>中国</title>
+<style>
+    @font-face{font-family:Cin;src:url(static/fonts/cin.woff2) format("woff2")}
+    html,body{height:100%;margin:0}
+    body{display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,#0d2244,#050b18 70%)}
+    #gok{position:fixed;inset:0;width:100%;height:100%}
+    .kure{position:relative;width:min(78vmin,620px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 90px 12px rgba(80,160,255,.35);background:#0e3a70 url(static/img/dunya.webp) 0 50%/auto 100%;animation:kay 30s linear infinite}
+    .kure.hazir{background:none;animation:none}
+    @keyframes kay{to{background-position:200% 50%}}
+    #dunya{width:100%;height:100%;display:block}
+    .yazi{position:absolute;inset:0;display:grid;place-items:center;font:min(30vmin,240px)/1 Cin,"Kaiti SC","PingFang SC","Microsoft YaHei",serif;color:#ffd447;text-shadow:0 0 2px #7a0d0d,0 4px 22px rgba(0,0,0,.75);white-space:nowrap}
+    .kok{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
+    .kok:hover{background:rgba(255,255,255,.24)}
+    .kok:focus-visible{outline:3px solid #ffd447;outline-offset:3px}
+  </style>
+</head>
+<body>
+<canvas aria-hidden="true" id="gok"></canvas>
+<div class="kure" id="kure"><canvas aria-hidden="true" id="dunya"></canvas><span class="yazi" lang="zh">中国</span></div>
+<a aria-label="管理员登录" class="kok" href="panel.html" title="管理员登录"><svg aria-hidden="true" class="ico" fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="26"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></a>
+
+<script data-doku="static/img/dunya.webp" defer="" src="static/js/dunya.js"></script>
+<script defer="" src="static/js/kapali.js"></script>
+</body>
+</html>
