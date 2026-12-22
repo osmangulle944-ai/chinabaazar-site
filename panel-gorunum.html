@@ -2,14 +2,12 @@
 
 <html lang="tr">
 <head><meta charset="utf-8"/><meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
-
-
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Görünüm &amp; İletişim · China Bazaar Panel</title>
 <link href="static/css/style.css" rel="stylesheet"/>
 <link href="static/css/admin.css" rel="stylesheet"/>
 <style>:root{--primary:#ff7a1a;--primary-dark:#e6480a}</style>
-<meta content="noindex, nofollow" name="robots"/></head>
+<meta content="noindex, nofollow" name="robots"/><link href="static/img/simge.svg" rel="icon" type="image/svg+xml"/><link href="static/img/simge-180.png" rel="apple-touch-icon"/><meta content="#e6480a" name="theme-color"/></head>
 <body class="admin-body" data-page="panel-gorunum">
 <div class="admin-shell">
 <aside class="admin-side">
@@ -22,7 +20,6 @@
 <a class="" href="panel-urunler.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M4 9l1.5-5h13L20 9"></path><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"></path><path d="M5 11v9h14v-9"></path><path d="M10 20v-5h4v5"></path></svg> Ürünler</a>
 <a class="" href="panel-kategoriler.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M4 6h16M4 12h16M4 18h16"></path></svg> Kategoriler</a>
 <a class="on" href="panel-gorunum.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg> Görünüm &amp; İletişim</a>
-
 </nav>
 <form class="admin-sos" id="sosForm" method="post">
 <button type="submit"><svg aria-hidden="true" class="ico" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M12 3v9"></path><path d="M6.3 6.8a8 8 0 1 0 11.4 0"></path></svg> Acil durum</button>
@@ -37,39 +34,39 @@
 <div class="pform-grid">
 <div class="pform-col">
 <div class="card">
-<h3 class="card-title">Marka</h3>
-<label class="fl">Marka Adı</label>
-<input class="fi" name="brand_name" type="text" value=""/>
-<label class="fl">Alt Başlık</label>
-<input class="fi" name="brand_sub" type="text" value=""/>
-<label class="fl">Slogan</label>
-<input class="fi" name="tagline" type="text" value=""/>
-<label class="fl">Duyuru Çubuğu Metni</label>
-<input class="fi" name="announcement" type="text" value=""/>
-<label class="fl">Toptan Satış Notu</label>
-<input class="fi" name="min_order_note" type="text" value=""/>
+<h2 class="card-title">Marka</h2>
+<label class="fl" for="alan1">Marka Adı</label>
+<input class="fi" id="alan1" name="brand_name" type="text" value=""/>
+<label class="fl" for="alan2">Alt Başlık</label>
+<input class="fi" id="alan2" name="brand_sub" type="text" value=""/>
+<label class="fl" for="alan3">Slogan</label>
+<input class="fi" id="alan3" name="tagline" type="text" value=""/>
+<label class="fl" for="alan4">Duyuru Çubuğu Metni</label>
+<input class="fi" id="alan4" name="announcement" type="text" value=""/>
+<label class="fl" for="alan5">Toptan Satış Notu</label>
+<input class="fi" id="alan5" name="min_order_note" type="text" value=""/>
 </div>
 <div class="card">
-<h3 class="card-title">Renkler</h3>
+<h2 class="card-title">Renkler</h2>
 <div class="frow">
-<div><label class="fl">Ana Renk</label><input class="fi fi-color" name="primary_color" type="color" value="#ff7a1a"/></div>
-<div><label class="fl">Koyu Ton</label><input class="fi fi-color" name="primary_dark" type="color" value="#e6480a"/></div>
+<div><label class="fl" for="alan6">Ana Renk</label><input class="fi fi-color" id="alan6" name="primary_color" type="color" value="#ff7a1a"/></div>
+<div><label class="fl" for="alan7">Koyu Ton</label><input class="fi fi-color" id="alan7" name="primary_dark" type="color" value="#e6480a"/></div>
 </div>
 <p class="hint">Turuncu tema varsayılandır. Buradan değiştirebilirsiniz.</p>
 </div>
 </div>
 <div class="pform-col">
 <div class="card">
-<h3 class="card-title">İletişim</h3>
-<label class="fl">WhatsApp Numarası (ülke koduyla)</label>
-<input class="fi" name="whatsapp" placeholder="905520164647" type="text" value=""/>
+<h2 class="card-title">İletişim</h2>
+<label class="fl" for="alan8">WhatsApp Numarası (ülke koduyla)</label>
+<input class="fi" id="alan8" name="whatsapp" placeholder="905520164647" type="text" value=""/>
 <p class="hint">Köşedeki WhatsApp butonu ve sipariş linkleri bu numaraya gider. Örn: 905520164647</p>
-<label class="fl">Telefon</label>
-<input class="fi" name="phone" type="text" value=""/>
-<label class="fl">E-posta</label>
-<input class="fi" name="email" type="text" value=""/>
-<label class="fl">Adres</label>
-<input class="fi" name="address" type="text" value=""/>
+<label class="fl" for="alan9">Telefon</label>
+<input class="fi" id="alan9" name="phone" type="text" value=""/>
+<label class="fl" for="alan10">E-posta</label>
+<input class="fi" id="alan10" name="email" type="text" value=""/>
+<label class="fl" for="alan11">Adres</label>
+<input class="fi" id="alan11" name="address" type="text" value=""/>
 </div>
 </div>
 </div>
@@ -86,8 +83,6 @@
 <button class="sos-yes" id="sosYes" type="button">Evet, sistemi kapat</button>
 <button class="login-again" id="sosNo" type="button">Vazgeç</button>
 </dialog>
-
-
 <script defer="" src="static/js/depo.js"></script>
 <script defer="" src="static/js/sabit.js"></script>
 <script defer="" src="static/js/site.js"></script>

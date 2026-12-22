@@ -2,14 +2,12 @@
 
 <html lang="tr">
 <head><meta charset="utf-8"/><meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
-
-
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Yeni Ürün · China Bazaar Panel</title>
 <link href="static/css/style.css" rel="stylesheet"/>
 <link href="static/css/admin.css" rel="stylesheet"/>
 <style>:root{--primary:#ff7a1a;--primary-dark:#e6480a}</style>
-<meta content="noindex, nofollow" name="robots"/></head>
+<meta content="noindex, nofollow" name="robots"/><link href="static/img/simge.svg" rel="icon" type="image/svg+xml"/><link href="static/img/simge-180.png" rel="apple-touch-icon"/><meta content="#e6480a" name="theme-color"/></head>
 <body class="admin-body" data-page="panel-urun-yeni">
 <div class="admin-shell">
 <aside class="admin-side">
@@ -22,7 +20,6 @@
 <a class="on" href="panel-urunler.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M4 9l1.5-5h13L20 9"></path><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"></path><path d="M5 11v9h14v-9"></path><path d="M10 20v-5h4v5"></path></svg> Ürünler</a>
 <a class="" href="panel-kategoriler.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M4 6h16M4 12h16M4 18h16"></path></svg> Kategoriler</a>
 <a class="" href="panel-gorunum.html"><svg aria-hidden="true" class="ico" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg> Görünüm &amp; İletişim</a>
-
 </nav>
 <form class="admin-sos" id="sosForm" method="post">
 <button type="submit"><svg aria-hidden="true" class="ico" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M12 3v9"></path><path d="M6.3 6.8a8 8 0 1 0 11.4 0"></path></svg> Acil durum</button>
@@ -41,31 +38,31 @@
 <!-- Left: main -->
 <div class="pform-col">
 <div class="card">
-<h3 class="card-title">Temel Bilgiler</h3>
-<label class="fl">Ürün Adı *</label>
-<input class="fi" name="name" placeholder="Örn. Paslanmaz Çelik Vida Seti 500 Parça" required="" type="text" value=""/>
-<label class="fl">Kısa Açıklama</label>
-<input class="fi" name="short_desc" placeholder="Listelerde görünen tek satır açıklama" type="text" value=""/>
-<label class="fl">Detaylı Açıklama</label>
-<textarea class="fi" name="description" placeholder="Ürün özellikleri, toptan koşulları, teslimat bilgisi…" rows="6"></textarea>
+<h2 class="card-title">Temel Bilgiler</h2>
+<label class="fl" for="alan1">Ürün Adı *</label>
+<input class="fi" id="alan1" name="name" placeholder="Örn. Paslanmaz Çelik Vida Seti 500 Parça" required="" type="text" value=""/>
+<label class="fl" for="alan2">Kısa Açıklama</label>
+<input class="fi" id="alan2" name="short_desc" placeholder="Listelerde görünen tek satır açıklama" type="text" value=""/>
+<label class="fl" for="alan3">Detaylı Açıklama</label>
+<textarea class="fi" id="alan3" name="description" placeholder="Ürün özellikleri, toptan koşulları, teslimat bilgisi…" rows="6"></textarea>
 </div>
 <div class="card">
-<h3 class="card-title">Görseller</h3>
-<label class="fl">Görsel Yükle (en fazla 6)</label>
-<input accept="image/*" class="fi" multiple="" name="images" type="file"/>
+<h2 class="card-title">Görseller</h2>
+<label class="fl" for="alan4">Görsel Yükle (en fazla 6)</label>
+<input accept="image/*" class="fi" id="alan4" multiple="" name="images" type="file"/>
 <p class="hint">JPG / PNG / WEBP · Boş bırakılırsa kategori ikonu gösterilir.</p>
 </div>
 </div>
 <!-- Right: meta -->
 <div class="pform-col">
 <div class="card">
-<h3 class="card-title">Yayın</h3>
+<h2 class="card-title">Yayın</h2>
 <label class="switch"><input checked="" name="is_active" type="checkbox"/> <span>Sitede yayında</span></label>
 <label class="switch"><input name="is_featured" type="checkbox"/> <span>Ana sayfada öne çıkar</span></label>
 </div>
 <div class="card">
-<h3 class="card-title">Kategori</h3>
-<select class="fi" name="category_id">
+<h2 class="card-title">Kategori</h2>
+<select aria-label="Kategori" class="fi" name="category_id">
 <option value="">— Kategori seçin —</option>
 <option value="1">Hırdavat &amp; Nalburiye</option>
 <option value="2">Elektronik &amp; Aksesuar</option>
@@ -82,14 +79,14 @@
 </select>
 </div>
 <div class="card">
-<h3 class="card-title">Satış fiyatı</h3>
+<h2 class="card-title">Satış fiyatı</h2>
 <label class="fl" for="price">Satış fiyatı (₺)</label>
 <input class="fi" id="price" min="0" name="price" placeholder="0.00" step="0.01" type="number" value=""/>
 <label class="fl" for="compare_price">İndirimden önceki fiyat (₺)</label>
 <input class="fi" id="compare_price" min="0" name="compare_price" placeholder="Boş bırakılabilir" step="0.01" type="number" value=""/>
 </div>
 <div class="card card-toptan">
-<h3 class="card-title">Toptan fiyat</h3>
+<h2 class="card-title">Toptan fiyat</h2>
 <div class="frow">
 <div><label class="fl" for="wholesale_price">Toptan fiyat (₺)</label><input class="fi" id="wholesale_price" min="0" name="wholesale_price" placeholder="0.00" step="0.01" type="number" value=""/></div>
 <div><label class="fl" for="wholesale_min">Kaç adetten başlar?</label><input class="fi" id="wholesale_min" min="1" name="wholesale_min" placeholder="Örn. 12" type="number" value=""/></div>
@@ -97,14 +94,14 @@
 <p class="hint">Boş bırakırsan üründe toptan fiyat görünmez.</p>
 </div>
 <div class="card">
-<h3 class="card-title">Stok ve birim</h3>
+<h2 class="card-title">Stok ve birim</h2>
 <div class="frow">
-<div><label class="fl">En az sipariş</label><input class="fi" min="1" name="min_order" type="number" value="1"/></div>
-<div><label class="fl">Birim</label><input class="fi" name="unit" placeholder="adet / kutu / set" type="text" value="adet"/></div>
+<div><label class="fl" for="alan5">En az sipariş</label><input class="fi" id="alan5" min="1" name="min_order" type="number" value="1"/></div>
+<div><label class="fl" for="alan6">Birim</label><input class="fi" id="alan6" name="unit" placeholder="adet / kutu / set" type="text" value="adet"/></div>
 </div>
 <div class="frow">
-<div><label class="fl">Stok</label><input class="fi" name="stock" type="number" value="0"/></div>
-<div><label class="fl">Stok Kodu</label><input class="fi" name="sku" placeholder="CB-1001" type="text" value=""/></div>
+<div><label class="fl" for="alan7">Stok</label><input class="fi" id="alan7" name="stock" type="number" value="0"/></div>
+<div><label class="fl" for="alan8">Stok Kodu</label><input class="fi" id="alan8" name="sku" placeholder="CB-1001" type="text" value=""/></div>
 </div>
 </div>
 </div>
@@ -123,8 +120,6 @@
 <button class="sos-yes" id="sosYes" type="button">Evet, sistemi kapat</button>
 <button class="login-again" id="sosNo" type="button">Vazgeç</button>
 </dialog>
-
-
 <script defer="" src="static/js/depo.js"></script>
 <script defer="" src="static/js/sabit.js"></script>
 <script defer="" src="static/js/site.js"></script>

@@ -5,13 +5,26 @@
   var $ = function (q, r) { return (r || document).querySelector(q); }, $$ = function (q, r) { return [].slice.call((r || document).querySelectorAll(q)); };
   var panel = page.indexOf('panel') === 0;
   var veri = function () { return fetch('data/veri.json?t=' + Date.now(), { cache: 'no-store' }).then(function (x) { if (!x.ok) throw 0; return x.json(); }); };
+  if (location.protocol === 'http:' && !/^(localhost|127\.)/.test(location.hostname)) return location.replace('https:' + location.href.slice(5));
+  if (panel && top !== self) { document.documentElement.innerHTML = ''; return; }
   if (panel) { data = await window.Depo.ac(); if (!data) return; }
   else {
-    try { data = await veri(); } catch (e) { return; }
+    try { data = await veri(); } catch (e) { var yk = $('.yakinda'); if (yk) { $('h2', yk) && ($('h2', yk).textContent = 'Ürünler şu an yüklenemedi'); yk.closest('section').hidden = false; } return; }
     if (data.kilit) return location.replace('kapali.html');
     setInterval(function () { if (!document.hidden) veri().then(function (v) { if (v.kilit) location.reload(); }).catch(function () {}); }, 30000);
   }
   var changed = true;
+  // Adresteki soru işaretli parametreler yok sayılır ve silinir
+  if (location.search) try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* yok */ }
+  // Kayıttan gelen değerler kullanılmadan önce süzülür
+  var temiz = function (d) {
+    var t = d.settings; ['primary_color', 'primary_dark'].forEach(function (k, i) { if (!/^#[0-9a-f]{6}$/i.test(t[k])) t[k] = ['#ff7a1a', '#e6480a'][i]; }); t.whatsapp = String(t.whatsapp || '').replace(/\D/g, '');
+    d.cats.forEach(function (c) { c.slug = String(c.slug).replace(/[^a-z0-9-]/g, ''); });
+    d.products.forEach(function (p) { p.images = (p.images || []).filter(function (u) { return /^data\/img\/[0-9a-f]{20}\.jpg$/.test(u) || /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u); }); });
+    return d;
+  };
+  temiz(data);
+  setTimeout(function () { var c = $('.catnav-scroll'), a = c && $('.on', c); if (a) c.scrollLeft = a.offsetLeft - c.offsetLeft - 16; }, 0);
   var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var svg = function (n, s) { return '<svg class="ico" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (S.icons[n] || S.icons.grid) + '</svg>'; };
   var vis = function (name) { var l = String(name || '').toLocaleLowerCase('tr-TR'); var r = S.rules.find(function (x) { return x[0].some(function (k) { return l.includes(k); }); }); return r ? { i: r[1], b: r[2], f: r[3] } : { i: 'grid', b: '#f3f4f6', f: '#374151' }; };
@@ -19,7 +32,7 @@
   var cat = function (id) { return data.cats.find(function (c) { return c.id === id; }); };
   var hashId = function () { var m = /^#[uk](\d+)$/.exec(location.hash); return m ? +m[1] : null; };
   var off = function (p) { return p.price != null && p.compare_price > p.price ? Math.round((1 - p.price / p.compare_price) * 100) : 0; };
-  var pic = function (p, cls, s) { var c = cat(p.category_id), v = vis(c && c.name); return p.images.length ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '">' : '<span class="' + cls + '" style="--b:' + v.b + ';--f:' + v.f + '">' + svg(v.i, s) + '</span>'; };
+  var pic = function (p, cls, s) { var c = cat(p.category_id), v = vis(c && c.name); return p.images.length ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' : '<span class="' + cls + '" style="--b:' + v.b + ';--f:' + v.f + '">' + svg(v.i, s) + '</span>'; };
   var card = function (p) {
     return '<a class="pcard" href="urun.html#u' + p.id + '"><div class="pcard-img">' + pic(p, 'pcard-ph', 48) + (off(p) ? '<span class="pcard-off">%' + off(p) + '</span>' : '') + '</div><div class="pcard-body"><h3 class="pcard-name">' + esc(p.name) +
       '</h3><div class="pcard-meta">Min. ' + p.min_order + ' ' + esc(p.unit) + '</div><div class="pcard-price"><span class="now">' + price(p.price) + '</span>' + (off(p) ? '<span class="was">' + price(p.compare_price) + '</span>' : '') + '</div>' + (p.wholesale_price != null ? '<div class="pcard-ws">Toptan <b>' + price(p.wholesale_price) + '</b> <span>' + (p.wholesale_min || 1) + '+ ' + esc(p.unit) + '</span></div>' : '<div class="pcard-ws">Toptan fiyat için bize ulaşın</div>') + '</div></a>';
