@@ -4,7 +4,7 @@ set -euo pipefail
 trap 'echo; echo "KURULUM DURDU (satır $LINENO). Bu ekranın fotoğrafını Claude a at."' ERR
 [ "$(id -u)" = 0 ] || { echo "root olarak çalıştır."; exit 1; }
 . /etc/os-release; [ "$ID" = ubuntu ] || { echo "Bu kurulum Ubuntu için. Sunucuda $ID var."; exit 1; }
-ALAN=chinabaazar.com; EV=/opt/china-bazaar; VERI=/var/lib/china-bazaar
+ALAN=chinabaazar.com; OGALAN=ogexpress.com.tr; OG=/opt/og-express; EV=/opt/china-bazaar; VERI=/var/lib/china-bazaar
 export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a
 echo "1/5 Program paketleri kuruluyor, birkaç dakika sürebilir..."
 apt-get update -qq
@@ -18,6 +18,8 @@ T=$(mktemp -d); curl -fsSL --retry 3 https://codeload.github.com/osmangulle944-a
 rm -rf "$EV.eski"; if [ -d "$EV" ]; then mv "$EV" "$EV.eski"; fi; mv "$T" "$EV"; chown -R root:root "$EV"; chmod -R a+rX,go-w "$EV"
 id china-bazaar >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin china-bazaar
 install -d -o china-bazaar -g china-bazaar -m 700 "$VERI"
+O=$(mktemp -d); curl -fsSL --retry 3 https://codeload.github.com/osmangulle944-ai/ogexpress-site/tar.gz/refs/heads/main | tar xz -C "$O" --strip-components=1
+[ -f "$O/index.html" ]; rm -rf "$O/CNAME" "$O/.nojekyll" "$OG"; mv "$O" "$OG"; chown -R root:root "$OG"; chmod -R a+rX,go-w "$OG"
 echo "3/5 Mağaza başlatılıyor..."
 cat > /etc/systemd/system/china-bazaar.service <<S
 [Unit]
@@ -57,6 +59,25 @@ $ALAN {
 	}
 	reverse_proxy 127.0.0.1:3100 {
 		header_up X-Forwarded-For {remote_host}
+	}
+}
+www.$OGALAN {
+	redir https://$OGALAN{uri} permanent
+}
+$OGALAN {
+	root * $OG
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+	try_files {path} {path}.html {path}/index.html
+	file_server
+	handle_errors {
+		rewrite * /404.html
+		file_server
 	}
 }
 S
