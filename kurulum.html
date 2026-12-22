@@ -16,9 +16,11 @@
   <form id="kur" autocomplete="off">
     <label for="erisim">1. GitHub erişim anahtarı</label>
     <input id="erisim" name="erisim" type="password" autocomplete="off" required>
+    <p id="n-erisim" aria-live="polite" style="margin:6px 0 0;font-weight:700"></p>
     <p><a class="kur-a" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=China+Bazaar+panel&amp;description=chinabaazar.com+paneli&amp;expires_in=365&amp;contents=write">Anahtarı GitHub’da oluştur</a></p>
     <label for="anahtar">2. Kök anahtar (masaüstündeki dosyada)</label>
     <input id="anahtar" name="anahtar" type="password" autocomplete="off" required>
+    <p id="n-anahtar" aria-live="polite" style="margin:6px 0 0;font-weight:700"></p>
     <label for="n1">3. Yetkili numara</label>
     <input id="n1" name="n1" type="tel" autocomplete="off" required>
     <label for="n2">İkinci numara (istersen)</label>
@@ -28,6 +30,6 @@
   <p id="sonuc" class="demo-note" role="status" hidden></p>
 </main>
 <script src="static/js/kasa.js" defer></script>
-<script src="static/js/kurulum.js" defer></script>
+<script src="static/js/kurulum.js?v=2" defer></script>
 </body>
 </html>
