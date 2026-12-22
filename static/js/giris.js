@@ -3,6 +3,7 @@
   'use strict';
   if (top !== self) { document.documentElement.innerHTML = ''; return; }
   if (location.protocol === 'http:' && !/^(localhost|127\.)/.test(location.hostname)) { location.replace('https:' + location.href.slice(5)); return; }
+  try { var o = JSON.parse(sessionStorage.getItem('cb-o')); if (o && o.t && Date.now() - o.z < 20 * 60000) { location.replace('panel-pano.html'); return; } } catch (e) { /* yok */ }
   var $ = function (i) { return document.getElementById(i); }, forms = [].slice.call(document.querySelectorAll('[data-stage]')), lis = document.querySelectorAll('.steps li'), no = '', hata = 0;
   var show = function (n) { forms.forEach(function (f, i) { f.hidden = i !== n; }); $('again').hidden = n === 0; $('siteye').hidden = n > 0; lis.forEach(function (l, i) { l.className = i < n ? 'done' : i === n ? 'on' : ''; }); $('key').value = ''; if (n) $('key').focus({ preventScroll: true }); };
   var fail = function (f, t) { var e = f.querySelector('.login-error'); e.textContent = t; e.hidden = !t; };

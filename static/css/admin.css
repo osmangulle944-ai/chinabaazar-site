@@ -172,3 +172,5 @@ button:disabled{opacity:.6;cursor:progress}
 @media(max-width:760px){.tp-ust{grid-template-columns:1fr}.tp-row{grid-template-columns:84px 1fr;gap:12px;align-items:start}.tp-row>img{width:84px;height:84px}.tp-in{grid-template-columns:1fr 1fr}.tp-in .tp-ad{grid-column:1/-1}.tp-in .btn{grid-column:1/-1}}
 
 .yayinla{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:#e7f6ec;color:#17603a;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:600}.yayinla[hidden]{display:none}.yayinla p{margin:0;flex:1 1 220px}.yayinla .btn{min-height:44px}
+
+.magaza{display:inline-flex;min-height:44px;margin-bottom:14px}
