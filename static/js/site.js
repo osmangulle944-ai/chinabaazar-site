@@ -98,7 +98,7 @@
   var save = async function (msg) { busy(true); note.className = 'demo-note'; note.textContent = 'Kaydediliyor…'; try { data = await window.Depo.yaz(data, msg); return true; } catch (e) { say(e.message || 'Kaydedilemedi. İnternetini kontrol edip tekrar dene.', true); return false; } finally { busy(false); } };
   // 1.700 ve 1700 ve 1700,50 ve 1700 TL aynı şekilde okunur
   var para = function (v) { v = String(v).replace(/[₺\s]|tl/gi, ''); if (!v) return null; if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(v)) v = v.replace(/\./g, ''); v = v.replace(',', '.'); return /^\d+(\.\d{1,2})?$/.test(v) ? +v : NaN; };
-  var LIVE = ' Siteye çıkması için “Yayına gönder” düğmesine bas.';
+  var LIVE = ' Yalnız bu tarayıcıda kayıtlı, mağazada henüz görünmüyor.';
   var commit = async function (t) { if (await save(t)) { say(t + LIVE); return true; } data = window.Depo.veri(); return false; };
   try { var fl = sessionStorage.getItem('cb-not'); if (fl) { sessionStorage.removeItem('cb-not'); say(fl); } } catch (e) { /* yok */ }
   var go = function (u, t) { try { sessionStorage.setItem('cb-not', t); } catch (e) { /* yok */ } location.href = u; };

@@ -1,4 +1,4 @@
-// Panel deposu: değişiklikler bu tarayıcıda taslak olarak durur, "Yayına gönder" ile tek dosya olarak indirilir.
+// Panel deposu: değişiklikler bu tarayıcıda taslak olarak durur.
 window.Depo = (function () {
   'use strict';
   var BEKLE = 20 * 60000, st = null;
@@ -13,15 +13,6 @@ window.Depo = (function () {
       a.onsuccess = function () { var t = a.result.transaction('k', is === 'oku' ? 'readonly' : 'readwrite'), s = t.objectStore('k'), r = is === 'oku' ? s.get('taslak') : is === 'sil' ? s.delete('taslak') : s.put(v, 'taslak'); t.oncomplete = function () { a.result.close(); ok(r.result); }; t.onerror = t.onabort = function () { a.result.close(); no(t.error); }; };
     });
   };
-  var cubuk = function () {
-    var m = document.querySelector('.admin-main'), c = document.getElementById('yayinla'); if (!m) return;
-    if (!c) { c = document.createElement('div'); c.id = 'yayinla'; c.className = 'yayinla'; c.innerHTML = '<p></p><button type="button" class="btn btn-primary">Yayına gönder</button>'; m.prepend(c); c.querySelector('button').onclick = gonder; }
-    c.hidden = !st.log.length; c.querySelector('p').textContent = st.log.length + ' değişiklik siteye çıkmayı bekliyor.';
-  };
-  var gonder = function () {
-    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ tur: 'china-bazaar-taslak', zaman: st.zaman, veri: st.veri })], { type: 'application/json' })); a.download = 'china-bazaar-yayin.json'; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
-    document.querySelector('#yayinla p').textContent = 'china-bazaar-yayin.json indirildi. Bu dosyayı Claude sohbetine at, siteye çıkarsın.';
-  };
   var ac = async function () {
     if (!oturum()) { cik(); return null; }
     tazele(); setInterval(function () { if (!oturum()) cik(); }, 30000);
@@ -35,12 +26,12 @@ window.Depo = (function () {
     var p = document.body.dataset.page;
     if (st.veri.kilit && p !== 'panel-acil') { git('panel-acil.html'); return null; }
     if (!st.veri.kilit && p === 'panel-acil') { git('panel-pano.html'); return null; }
-    cubuk(); return kopya(st.veri);
+    return kopya(st.veri);
   };
   var yaz = async function (veri, mesaj) {
     var y = { veri: kopya(veri), log: [{ m: mesaj, t: Date.now() }].concat(st.log).slice(0, 200), zaman: Date.now() };
     try { await db('yaz', y); } catch (e) { throw new Error('Kaydedilemedi. Tarayıcıda yer kalmamış olabilir. Gizli pencere kullanıyorsan normal pencerede aç.'); }
-    st = y; tazele(); cubuk(); return kopya(y.veri);
+    st = y; tazele(); return kopya(y.veri);
   };
   var acil = function (t) { return function () { return Promise.reject(new Error(t)); }; };
   return { ac: ac, yaz: yaz, veri: function () { return kopya(st.veri); }, cik: cik, kilitle: acil('Siteyi kapatmak için Claude sohbetine “siteyi kapat” yaz.'), kilitAc: acil('Siteyi açmak için Claude sohbetine “siteyi aç” yaz.'), gunluk: function () { return Promise.resolve(st.log.slice(0, 8)); } };
