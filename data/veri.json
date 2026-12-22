@@ -1,7 +1,28 @@
 {
  "kilit": false,
- "next": 1000,
- "products": [],
+ "next": 1001,
+ "products": [
+  {
+   "id": 1000,
+   "name": "Şarjlı El Feneri Seti (Metal Çantalı)",
+   "category_id": 2,
+   "price": 1700,
+   "compare_price": null,
+   "wholesale_price": null,
+   "wholesale_min": null,
+   "min_order": 1,
+   "unit": "adet",
+   "stock": 0,
+   "sku": "",
+   "short_desc": "Köpük korumalı metal çantasında; 4 pil, şarj kablosu ve adaptörüyle birlikte.",
+   "description": "Siyah gövdeli, kaymayı önleyen tırtıklı saplı şarjlı el feneri. Taşımayı kolaylaştıran metal çantasında gelir; çantanın içindeki köpük, feneri ve parçaları yerinde tutar.\n\nKutu içeriği: 1 el feneri, 4 pil, 1 şarj kablosu, 1 adaptör, 1 metal çanta.\n\nToptan fiyat için bize ulaşın.",
+   "images": [
+    "data/img/cc4783350fd9fe69540d.jpg"
+   ],
+   "is_active": 1,
+   "is_featured": 1
+  }
+ ],
  "cats": [
   {
    "id": 1,
