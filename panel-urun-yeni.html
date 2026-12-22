@@ -40,7 +40,7 @@
 <div class="card">
 <h2 class="card-title">Temel Bilgiler</h2>
 <label class="fl" for="alan1">Ürün Adı *</label>
-<input class="fi" id="alan1" name="name" placeholder="Örn. Paslanmaz Çelik Vida Seti 500 Parça" required="" type="text" value=""/>
+<input class="fi" id="alan1" name="name" placeholder="Örn. Paslanmaz Çelik Vida Seti 500 Parça" type="text" value=""/>
 <label class="fl" for="alan2">Kısa Açıklama</label>
 <input class="fi" id="alan2" name="short_desc" placeholder="Listelerde görünen tek satır açıklama" type="text" value=""/>
 <label class="fl" for="alan3">Detaylı Açıklama</label>
@@ -81,26 +81,26 @@
 <div class="card">
 <h2 class="card-title">Satış fiyatı</h2>
 <label class="fl" for="price">Satış fiyatı (₺)</label>
-<input class="fi" id="price" min="0" name="price" placeholder="0.00" step="0.01" type="number" value=""/>
+<input autocomplete="off" class="fi" id="price" inputmode="decimal" name="price" placeholder="0.00" type="text" value=""/>
 <label class="fl" for="compare_price">İndirimden önceki fiyat (₺)</label>
-<input class="fi" id="compare_price" min="0" name="compare_price" placeholder="Boş bırakılabilir" step="0.01" type="number" value=""/>
+<input autocomplete="off" class="fi" id="compare_price" inputmode="decimal" name="compare_price" placeholder="Boş bırakılabilir" type="text" value=""/>
 </div>
 <div class="card card-toptan">
 <h2 class="card-title">Toptan fiyat</h2>
 <div class="frow">
-<div><label class="fl" for="wholesale_price">Toptan fiyat (₺)</label><input class="fi" id="wholesale_price" min="0" name="wholesale_price" placeholder="0.00" step="0.01" type="number" value=""/></div>
-<div><label class="fl" for="wholesale_min">Kaç adetten başlar?</label><input class="fi" id="wholesale_min" min="1" name="wholesale_min" placeholder="Örn. 12" type="number" value=""/></div>
+<div><label class="fl" for="wholesale_price">Toptan fiyat (₺)</label><input autocomplete="off" class="fi" id="wholesale_price" inputmode="decimal" name="wholesale_price" placeholder="0.00" type="text" value=""/></div>
+<div><label class="fl" for="wholesale_min">Kaç adetten başlar?</label><input autocomplete="off" class="fi" id="wholesale_min" inputmode="decimal" name="wholesale_min" placeholder="Örn. 12" type="text" value=""/></div>
 </div>
 <p class="hint">Boş bırakırsan üründe toptan fiyat görünmez.</p>
 </div>
 <div class="card">
 <h2 class="card-title">Stok ve birim</h2>
 <div class="frow">
-<div><label class="fl" for="alan5">En az sipariş</label><input class="fi" id="alan5" min="1" name="min_order" type="number" value="1"/></div>
+<div><label class="fl" for="alan5">En az sipariş</label><input autocomplete="off" class="fi" id="alan5" inputmode="decimal" name="min_order" type="text" value="1"/></div>
 <div><label class="fl" for="alan6">Birim</label><input class="fi" id="alan6" name="unit" placeholder="adet / kutu / set" type="text" value="adet"/></div>
 </div>
 <div class="frow">
-<div><label class="fl" for="alan7">Stok</label><input class="fi" id="alan7" name="stock" type="number" value="0"/></div>
+<div><label class="fl" for="alan7">Stok</label><input autocomplete="off" class="fi" id="alan7" inputmode="decimal" name="stock" type="text" value="0"/></div>
 <div><label class="fl" for="alan8">Stok Kodu</label><input class="fi" id="alan8" name="sku" placeholder="CB-1001" type="text" value=""/></div>
 </div>
 </div>
@@ -122,6 +122,6 @@
 </dialog>
 <script defer="" src="static/js/depo.js?v=4aa64f5c"></script>
 <script defer="" src="static/js/sabit.js?v=1cd41345"></script>
-<script defer="" src="static/js/site.js?v=b463f8ab"></script>
+<script defer="" src="static/js/site.js?v=004718b0"></script>
 </body>
 </html>

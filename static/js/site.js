@@ -96,6 +96,8 @@
   var say = function (t, bad) { note.textContent = t; note.className = 'demo-note ' + (bad ? 'bad' : 'hit'); note.scrollIntoView({ block: 'center' }); };
   var busy = function (on) { document.body.classList.toggle('mesgul', on); $$('main button').forEach(function (b) { b.disabled = on; }); };
   var save = async function (msg) { busy(true); note.className = 'demo-note'; note.textContent = 'Kaydediliyor…'; try { data = await window.Depo.yaz(data, msg); return true; } catch (e) { say(e.message || 'Kaydedilemedi. İnternetini kontrol edip tekrar dene.', true); return false; } finally { busy(false); } };
+  // 1.700 ve 1700 ve 1700,50 ve 1700 TL aynı şekilde okunur
+  var para = function (v) { v = String(v).replace(/[₺\s]|tl/gi, ''); if (!v) return null; if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(v)) v = v.replace(/\./g, ''); v = v.replace(',', '.'); return /^\d+(\.\d{1,2})?$/.test(v) ? +v : NaN; };
   var LIVE = ' Siteye çıkması için “Yayına gönder” düğmesine bas.';
   var commit = async function (t) { if (await save(t)) { say(t + LIVE); return true; } data = window.Depo.veri(); return false; };
   try { var fl = sessionStorage.getItem('cb-not'); if (fl) { sessionStorage.removeItem('cb-not'); say(fl); } } catch (e) { /* yok */ }
@@ -145,8 +147,8 @@
       E.images.value = ''; drawI();
     });
     f.addEventListener('submit', async function (e) {
-      e.preventDefault(); var num = function (k) { var v = E[k].value.trim(); return v === '' || !(+v >= 0) ? null : +v; }, name = E.name.value.trim(); if (!name) return say('Ürün adını yaz.', true);
-      var wp = num('wholesale_price'); if (wp != null && num('price') != null && wp >= num('price')) return say('Toptan fiyat, satış fiyatından düşük olmalı.', true);
+      e.preventDefault(); var num = function (k) { var v = para(E[k].value); return v == null || v !== v ? null : v; }, name = E.name.value.trim(); if (!name) name = 'Adsız ürün';
+      var wp = num('wholesale_price');
       var p = { id: cur ? cur.id : data.next++, name: name, category_id: +E.category_id.value || null, price: num('price'), compare_price: num('compare_price'), wholesale_price: wp, wholesale_min: wp == null ? null : Math.max(1, num('wholesale_min') || 1), min_order: Math.max(1, num('min_order') || 1), unit: E.unit.value.trim() || 'adet', stock: num('stock') || 0, sku: E.sku.value.trim(), short_desc: E.short_desc.value.trim(), description: E.description.value.trim(), images: imgs, is_active: E.is_active.checked ? 1 : 0, is_featured: E.is_featured.checked ? 1 : 0 };
       var old = data.products; data.products = cur ? old.map(function (o) { return o.id === p.id ? p : o; }) : old.concat(p);
       if (await save((cur ? 'Ürün güncellendi: ' : 'Ürün eklendi: ') + name)) go('panel-urunler.html', '“' + name + '” kaydedildi.' + LIVE); else data.products = old;
@@ -163,10 +165,7 @@
       $('img', d).src = img; $('[data-k=kat]', d).value = tk.value;
       var r = { img: img, el: d }; satir.push(r); tl.append(d);
       $('button', d).onclick = function () { satir.splice(satir.indexOf(r), 1); d.remove(); say2(); };
-      d.addEventListener('input', function (e) { e.target.classList.remove('hata'); });
     };
-    // 1.700 ve 1700 ve 1700,50 aynı şekilde okunur
-    var para = function (v) { v = v.replace(/[₺\s]|tl/gi, ''); if (!v) return null; if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(v)) v = v.replace(/\./g, ''); v = v.replace(',', '.'); return /^\d+(\.\d{1,2})?$/.test(v) ? +v : NaN; };
     tk.addEventListener('change', function () { satir.forEach(function (r) { $('[data-k=kat]', r.el).value = tk.value; }); });
     tf.addEventListener('change', async function () {
       var l = [].slice.call(tf.files), kotu = 0, sigan = Math.max(0, AZAMI - satir.length); ts2.disabled = true; ts2.textContent = 'Fotoğraflar hazırlanıyor…';
@@ -178,20 +177,16 @@
       if (kotu) say(kotu + ' fotoğraf açılamadı. JPG, PNG veya WEBP seç.', true); else if (l.length > sigan) say('Bir seferde en fazla ' + AZAMI + ' ürün eklenir. Kalanları kaydettikten sonra ekle.', true);
     });
     ts2.addEventListener('click', async function () {
-      var ilk = null, neden = '', yeni = [];
-      var hata = function (i, t) { i.classList.add('hata'); if (!ilk) { ilk = i; neden = t; } };
-      satir.forEach(function (r) {
-        var al = function (k) { return $('[data-k=' + k + ']', r.el); }, ad = al('ad').value.trim(), f = para(al('fiyat').value), t = para(al('toptan').value);
-        if (!ad) hata(al('ad'), 'Ürün adını yaz.');
-        if (f !== f) hata(al('fiyat'), 'Fiyatı rakamla yaz. Örnek: 1700');
-        if (t !== t) hata(al('toptan'), 'Fiyatı rakamla yaz. Örnek: 1700');
-        if (f != null && t != null && t >= f) hata(al('toptan'), 'Toptan fiyat, satış fiyatından düşük olmalı.');
-        yeni.push({ name: ad, category_id: +al('kat').value || null, price: f, compare_price: null, wholesale_price: t, wholesale_min: t == null ? null : 1, min_order: 1, unit: 'adet', stock: 0, sku: '', short_desc: '', description: '', images: [r.img], is_active: 1, is_featured: 0 });
+      var yeni = [], sorulu = 0, adsiz = 0;
+      satir.forEach(function (r, i) {
+        var al = function (k) { return $('[data-k=' + k + ']', r.el).value; }, ad = al('ad').replace(/\s+/g, ' ').trim(), f = para(al('fiyat')), t = para(al('toptan'));
+        if (!ad) { ad = 'Ürün ' + (i + 1); adsiz++; }
+        if (f !== f) f = null; if (t !== t) t = null; if (f == null) sorulu++;
+        yeni.push({ name: ad, category_id: +al('kat') || null, price: f, compare_price: null, wholesale_price: t, wholesale_min: t == null ? null : 1, min_order: 1, unit: 'adet', stock: 0, sku: '', short_desc: '', description: '', images: [r.img], is_active: 1, is_featured: 0 });
       });
-      if (ilk) { say(neden, true); ilk.focus(); return; }
       var eski = data.products, sayac = data.next;
       yeni.slice().reverse().forEach(function (p) { p.id = data.next++; }); data.products = eski.concat(yeni);
-      if (await save(yeni.length + ' ürün topluca eklendi')) go('panel-urunler.html', yeni.length + ' ürün eklendi.' + LIVE); else { data.products = eski; data.next = sayac; }
+      if (await save(yeni.length + ' ürün topluca eklendi')) go('panel-urunler.html', yeni.length + ' ürün eklendi.' + (sorulu ? ' ' + sorulu + ' üründe fiyat okunamadı ya da boştu, “Fiyat sor” yazıldı.' : '') + (adsiz ? ' ' + adsiz + ' ürünün adı boştu, “Ürün 1” gibi ad verildi.' : '') + LIVE); else { data.products = eski; data.next = sayac; }
     });
     say2();
   }
