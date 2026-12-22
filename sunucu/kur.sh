@@ -88,6 +88,6 @@ S
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1; systemctl enable -q caddy; systemctl restart caddy
 ufw allow 22/tcp >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null; ufw --force enable >/dev/null; systemctl enable -q --now fail2ban
 echo "5/5 Deneniyor..."
-for i in 1 2 3 4 5 6 7 8 9 10; do curl -fsS -o /dev/null http://127.0.0.1:3100/ 2>/dev/null && break; sleep 1; done
-curl -fsS http://127.0.0.1:3100/ | grep -q "China Bazaar"
+for i in 1 2 3 4 5 6 7 8 9 10; do curl -s -o /dev/null http://127.0.0.1:3100/ && break; sleep 1; done
+D=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3100/); [ "$D" = 200 ] || [ "$D" = 503 ] # 503: mağaza kapalı (dönen dünya)
 echo; echo "KURULUM TAMAM"; echo "Sunucu adresi: $(curl -4fsS -m 8 https://api.ipify.org || hostname -I | cut -d' ' -f1)"
